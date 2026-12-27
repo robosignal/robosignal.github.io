@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://robosignal.github.io/sitemap.xml

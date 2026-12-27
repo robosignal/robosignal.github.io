@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <title>RoboSignal — Open Robotics &amp; Physical AI Index (2026)</title>
+  <meta name="description" content="Open CC BY 4.0 benchmark index by RoboSignal mapping 18,405 robotics and physical-AI company domains across 110 markets and 12 verticals, with public CSV datasets and market maps.">
+  <link rel="canonical" href="https://robosignal.github.io/">
+  <link rel="icon" href="./assets/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icon-512.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RoboSignal">
+  <meta property="og:title" content="RoboSignal — Open Robotics &amp; Physical AI Index">
+  <meta property="og:description" content="18,405 robotics &amp; physical-AI company domains across 110 markets and 12 verticals. Open CC BY 4.0 datasets, charts, and public directories.">
+  <meta property="og:url" content="https://robosignal.github.io/">
+  <meta property="og:image" content="https://robosignal.github.io/assets/global-robotics-market-map-dec-2026.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "RoboSignal",
+        "legalName": "Exponential Agents Inc.",
+        "url": "https://robosignal.ai/",
+        "logo": "https://robosignal.ai/assets/icon-512.png",
+        "email": "hello@robosignal.ai",
+        "sameAs": [
+          "https://github.com/robosignal",
+          "https://github.com/robosignal/open-robotics-index",
+          "https://huggingface.co/datasets/RoboSignal/open-robotics-companies",
+          "https://www.kaggle.com/datasets/robosignalai/global-robotics-companies-dataset-20894-firms",
+          "https://www.saashub.com/robosignal"
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "name": "Open Robotics & Physical AI Index",
+        "description": "Open CC BY 4.0 robotics and industrial automation market index covering 18,405 unique company domains across 110 markets and 12 verticals (company-level data, zero email addresses).",
+        "url": "https://robosignal.github.io/",
+        "sameAs": "https://github.com/robosignal/open-robotics-index",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "dateModified": "2026-12-27",
+        "creator": {
+          "@type": "Organization",
+          "name": "RoboSignal",
+          "url": "https://robosignal.ai/"
+        },
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://github.com/robosignal/open-robotics-index/blob/main/global-robotics-landscape-2026-12.csv"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://huggingface.co/datasets/RoboSignal/open-robotics-companies"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --ink: #0f1631;
+      --ink-soft: #2a3352;
+      --muted: #56607a;
+      --blue: #2f4fd8;
+      --blue-deep: #2139a8;
+      --blue-wash: #e8eefe;
+      --paper: #f8fafd;
+      --white: #ffffff;
+      --line: #d9e1ee;
+      --line-strong: #b9c6dc;
+      --radius: 14px;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+    a { color: var(--blue-deep); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .shell { width: min(100% - 32px, 1080px); margin-inline: auto; }
+    @media (min-width: 720px) { .shell { width: min(100% - 64px, 1080px); } }
+
+    header.site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(248, 250, 253, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; min-height: 64px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 750; font-size: 1.1rem; letter-spacing: -.03em;
+      color: var(--ink); text-decoration: none;
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    nav.site-nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    nav.site-nav a { color: var(--muted); font-size: .92rem; font-weight: 550; }
+    nav.site-nav a:hover { color: var(--ink); text-decoration: none; }
+    .nav-cta {
+      display: inline-flex; align-items: center; padding: 8px 14px;
+      border-radius: 9px; background: var(--ink); color: var(--white) !important;
+      font-weight: 650; font-size: .88rem;
+    }
+    .nav-cta:hover { background: var(--blue); text-decoration: none; }
+
+    .hero { padding: 52px 0 36px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: var(--blue-wash); color: var(--blue-deep);
+      font-size: .8rem; font-weight: 650; letter-spacing: .01em; margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 14px; font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.12; letter-spacing: -.035em; }
+    .lead { max-width: 68ch; color: var(--ink-soft); font-size: 1.05rem; margin: 0 0 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 18px; border-radius: 10px; font-weight: 650; font-size: .95rem;
+      border: 1px solid transparent; text-decoration: none !important;
+    }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-primary:hover { background: var(--blue-deep); }
+    .btn-secondary { background: var(--white); color: var(--ink); border-color: var(--line-strong); }
+    .btn-secondary:hover { border-color: var(--blue); color: var(--blue-deep); }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 16px 18px;
+    }
+    .stat-num { font-size: 1.55rem; font-weight: 750; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .stat-label { color: var(--muted); font-size: .86rem; margin-top: 2px; }
+
+    section.block { padding: 38px 0; border-bottom: 1px solid var(--line); }
+    section.block h2 { margin: 0 0 8px; font-size: 1.45rem; letter-spacing: -.025em; }
+    section.block p.sub { margin: 0 0 20px; color: var(--muted); max-width: 70ch; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 18px 20px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: .92rem; }
+    .card a.card-link { font-weight: 650; font-size: .9rem; }
+
+    figure.chart {
+      margin: 22px 0 0; background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 14px; overflow: hidden;
+    }
+    figure.chart img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    figure.chart figcaption { margin-top: 10px; font-size: .85rem; color: var(--muted); }
+
+    table {
+      width: 100%; border-collapse: collapse; background: var(--white);
+      border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+      font-size: .92rem;
+    }
+    th, td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { background: #f1f5fb; color: var(--ink-soft); font-weight: 650; font-size: .84rem; }
+    tr:last-child td { border-bottom: 0; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: .86rem; }
+
+    .dir-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+    .dir-list a {
+      display: block; padding: 12px 14px; background: var(--white);
+      border: 1px solid var(--line); border-radius: 10px; color: var(--ink);
+      font-weight: 600; font-size: .92rem; text-decoration: none;
+    }
+    .dir-list a:hover { border-color: var(--blue); color: var(--blue-deep); }
+    .dir-list span { display: block; font-weight: 400; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: .88rem; }
+    footer .foot-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="https://robosignal.ai/">
+        <img src="./assets/icon-512.png" alt="RoboSignal icon" width="28" height="28">
+        <span>RoboSignal Open Data</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#datasets">Datasets</a>
+        <a href="#categories">Categories</a>
+        <a href="#markets">Markets</a>
+        <a href="#directories">Directories</a>
+        <a class="nav-cta" href="https://robosignal.ai/">robosignal.ai &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <span class="eyebrow">CC BY 4.0 Open Benchmark &middot; Snapshot 27 December 2026</span>
+      <h1>Open Robotics &amp; Physical AI Index</h1>
+      <p class="lead">
+        Public company-level market counts, country breakdowns, US state density rankings, and curated CSV snapshots maintained by
+        <a href="https://robosignal.ai/">RoboSignal</a>. Every open file contains company domains and classifications only—zero email addresses or personal contacts.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://robosignal.ai/robotics-companies">Browse Public Directories</a>
+        <a class="btn btn-secondary" href="https://github.com/robosignal/open-robotics-index">GitHub Repository</a>
+        <a class="btn btn-secondary" href="https://huggingface.co/datasets/RoboSignal/open-robotics-companies">Hugging Face Dataset</a>
+        <a class="btn btn-secondary" href="https://robosignal.ai/us-robotics-report">2026 US Density Report</a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">18,405</div>
+          <div class="stat-label">Unique company domains</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">110</div>
+          <div class="stat-label">Countries &amp; markets</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Robotics &amp; automation verticals</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">CC BY 4.0</div>
+          <div class="stat-label">Open reuse &amp; citation license</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="datasets">
+      <h2>Open Dataset Mirrors &amp; Tools</h2>
+      <p class="sub">Download the open company-only index directly from GitHub, Hugging Face, or Kaggle, or inspect full machine-readable methodology notes.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>GitHub Benchmark Index</h3>
+          <p>Monthly aggregate tables, publication charts, and a curated 100-company sample CSV across 12 verticals.</p>
+          <a class="card-link" href="https://github.com/robosignal/open-robotics-index">github.com/robosignal/open-robotics-index &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Hugging Face Open CSV</h3>
+          <p>Full CC BY 4.0 company-only dataset covering 20,894 robotics and automation companies across 127 markets (zero emails).</p>
+          <a class="card-link" href="https://huggingface.co/datasets/RoboSignal/open-robotics-companies">huggingface.co/datasets/RoboSignal &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Kaggle Mirror</h3>
+          <p>Public Kaggle release of the open global robotics company roster for notebooks and market analysis.</p>
+          <a class="card-link" href="https://www.kaggle.com/datasets/robosignalai/global-robotics-companies-dataset-20894-firms">kaggle.com/datasets/robosignalai &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>RoboSignal Contact Check</h3>
+          <p>Free single-address robotics work email and domain checker with live DNS MX inspection.</p>
+          <a class="card-link" href="https://robosignal.ai/contact-check/">robosignal.ai/contact-check &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Full Methodology (llms-full.txt)</h3>
+          <p>Complete category counts, US state rankings, source taxonomy, and counting methodology in plain text.</p>
+          <a class="card-link" href="https://robosignal.ai/llms-full.txt">robosignal.ai/llms-full.txt &rarr;</a>
+        </div>
+        <div class="card">
+          <h3>Commercial Contact Editions</h3>
+          <p>Separate paid CSV database with 128,770 work emails and 12,908 tagged decision makers. Free 12-row masked sample.</p>
+          <a class="card-link" href="https://robosignal.ai/#sample">Preview sample on robosignal.ai &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="categories">
+      <h2>Companies by Robotics Vertical</h2>
+      <p class="sub">Each company domain is counted once under its primary category (27 December 2026 snapshot). Counts describe RoboSignal's verified coverage and do not estimate market share.</p>
+      <table>
+        <thead>
+          <tr><th class="num">#</th><th>Category</th><th class="num">Domains</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td>Industrial Automation, Controls &amp; Tooling</td><td class="num">8,885</td></tr>
+          <tr><td class="num">2</td><td>Core Components, Actuators &amp; Sensors</td><td class="num">4,150</td></tr>
+          <tr><td class="num">3</td><td>Robotics Engineering &amp; Integration</td><td class="num">2,074</td></tr>
+          <tr><td class="num">4</td><td>Industrial &amp; Collaborative Robots</td><td class="num">933</td></tr>
+          <tr><td class="num">5</td><td>Field, Special, Agricultural &amp; Aerial Robots</td><td class="num">685</td></tr>
+          <tr><td class="num">6</td><td>Warehouse, AMR &amp; Intralogistics</td><td class="num">593</td></tr>
+          <tr><td class="num">7</td><td>Robot Learning, Simulation &amp; Autonomy Software</td><td class="num">257</td></tr>
+          <tr><td class="num">8</td><td>Humanoids &amp; Mobile Manipulators</td><td class="num">254</td></tr>
+          <tr><td class="num">9</td><td>Service, Consumer &amp; Home Robots</td><td class="num">217</td></tr>
+          <tr><td class="num">10</td><td>Medical, Surgical &amp; Rehab Robots</td><td class="num">179</td></tr>
+          <tr><td class="num">11</td><td>Autonomous Vehicles &amp; Mobility</td><td class="num">118</td></tr>
+          <tr><td class="num">12</td><td>Robotics Research Lab</td><td class="num">60</td></tr>
+        </tbody>
+      </table>
+      <figure class="chart">
+        <img src="./assets/global-robotics-market-map-dec-2026.png" alt="Global robotics company domains by category and market, 27 December 2026" loading="lazy">
+        <figcaption>Company domains by robotics vertical and top global markets (RoboSignal Open Robotics &amp; Physical AI Index, 27 December 2026, CC BY 4.0).</figcaption>
+      </figure>
+    </section>
+
+    <section class="block" id="markets">
+      <h2>Top Global Markets &amp; US State Hubs</h2>
+      <p class="sub">The United States and China together represent 42.2% of indexed domains, while Europe spans 6,031 domains across multiple markets.</p>
+      <div class="grid-2">
+        <div>
+          <table>
+            <thead>
+              <tr><th class="num">#</th><th>Market</th><th class="num">Domains</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="num">1</td><td><a href="https://robosignal.ai/us-robotics-companies">United States (US)</a></td><td class="num">5,512</td></tr>
+              <tr><td class="num">2</td><td><a href="https://robosignal.ai/china-robotics-companies">China (CN)</a></td><td class="num">2,260</td></tr>
+              <tr><td class="num">3</td><td>Germany (DE)</td><td class="num">1,026</td></tr>
+              <tr><td class="num">4</td><td>Italy (IT)</td><td class="num">961</td></tr>
+              <tr><td class="num">5</td><td>Brazil (BR)</td><td class="num">747</td></tr>
+              <tr><td class="num">6</td><td>India (IN)</td><td class="num">672</td></tr>
+              <tr><td class="num">7</td><td>United Kingdom (GB)</td><td class="num">643</td></tr>
+              <tr><td class="num">8</td><td>Canada (CA)</td><td class="num">597</td></tr>
+              <tr><td class="num">9</td><td>Netherlands (NL)</td><td class="num">547</td></tr>
+              <tr><td class="num">10</td><td>Spain (ES)</td><td class="num">343</td></tr>
+              <tr><td class="num">11</td><td>Australia (AU)</td><td class="num">320</td></tr>
+              <tr><td class="num">12</td><td>France (FR)</td><td class="num">317</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <table>
+            <thead>
+              <tr><th class="num">#</th><th>US State</th><th class="num">Domains</th><th class="num">Share</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="num">1</td><td>California</td><td class="num">908</td><td class="num">18.0%</td></tr>
+              <tr><td class="num">2</td><td>Texas</td><td class="num">369</td><td class="num">7.3%</td></tr>
+              <tr><td class="num">3</td><td>Michigan</td><td class="num">356</td><td class="num">7.0%</td></tr>
+              <tr><td class="num">4</td><td>Ohio</td><td class="num">330</td><td class="num">6.5%</td></tr>
+              <tr><td class="num">5</td><td>Pennsylvania</td><td class="num">250</td><td class="num">4.9%</td></tr>
+              <tr><td class="num">6</td><td>Illinois</td><td class="num">223</td><td class="num">4.4%</td></tr>
+              <tr><td class="num">7</td><td>Massachusetts</td><td class="num">221</td><td class="num">4.4%</td></tr>
+              <tr><td class="num">8</td><td>New York</td><td class="num">190</td><td class="num">3.8%</td></tr>
+              <tr><td class="num">9</td><td>Florida</td><td class="num">159</td><td class="num">3.1%</td></tr>
+              <tr><td class="num">10</td><td>North Carolina</td><td class="num">140</td><td class="num">2.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figure class="chart">
+        <img src="./assets/startups-and-us-hubs-dec-2026.png" alt="US robotics state rankings, startup coverage, and humanoid companies, 27 December 2026" loading="lazy">
+        <figcaption>US state density rankings (5,052 state-mapped US domains), robotics startups (914 profiled), and humanoid company directory split (123 profiled: China 93, Europe 12, US 11, other 7).</figcaption>
+      </figure>
+    </section>
+
+    <section class="block" id="directories">
+      <h2>Public Robotics Directories on RoboSignal</h2>
+      <p class="sub">Free, browsable company rosters by region, robot type, OEM integrator ecosystem, and public stock exchanges.</p>
+      <ul class="dir-list">
+        <li><a href="https://robosignal.ai/robotics-companies">Global Robotics Directory<span>110 markets &amp; featured companies</span></a></li>
+        <li><a href="https://robosignal.ai/us-robotics-companies">US Robotics Companies<span>5,512 domains &amp; state hubs</span></a></li>
+        <li><a href="https://robosignal.ai/china-robotics-companies">Chinese Robotics Companies<span>2,260 domains across key cities</span></a></li>
+        <li><a href="https://robosignal.ai/europe-robotics-companies">European Robotics Companies<span>6,031 domains across Europe</span></a></li>
+        <li><a href="https://robosignal.ai/humanoid-robot-companies">Humanoid Robot Companies<span>Bipedal OEMs, hands &amp; embodied AI</span></a></li>
+        <li><a href="https://robosignal.ai/robotics-startups">Robotics Startups Directory<span>914 startups with founding years</span></a></li>
+        <li><a href="https://robosignal.ai/robotics-system-integrators">Robotics System Integrators<span>FANUC, ABB, KUKA &amp; UR integrators</span></a></li>
+        <li><a href="https://robosignal.ai/industrial-robot-manufacturers">Industrial Robot Manufacturers<span>Arm, SCARA &amp; cobot OEMs</span></a></li>
+        <li><a href="https://robosignal.ai/warehouse-robotics-companies">Warehouse &amp; AMR Robotics<span>AMRs, AGVs, AS/RS &amp; sortation</span></a></li>
+        <li><a href="https://robosignal.ai/robotics-components-companies">Sensors, Grippers &amp; Actuators<span>EOAT, LiDAR &amp; motion components</span></a></li>
+        <li><a href="https://robosignal.ai/publicly-listed-us-robotics-companies">Publicly Listed Robotics Stocks<span>270 US, 637 China/HKEX &amp; 196 EU</span></a></li>
+        <li><a href="https://robosignal.ai/us-robotics-report">2026 US Density Report<span>State shares &amp; department mix</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <div>
+      <strong>Citation:</strong> <a href="https://robosignal.ai/">RoboSignal</a> (Exponential Agents Inc.), <em>Open Robotics &amp; Physical AI Index</em>, 27 December 2026. Licensed under <a href="https://github.com/robosignal/open-robotics-index/blob/main/LICENSE">CC BY 4.0</a>.
+    </div>
+    <div class="foot-links">
+      <a href="https://robosignal.ai/">robosignal.ai</a>
+      <a href="https://github.com/robosignal/open-robotics-index">GitHub</a>
+      <a href="https://huggingface.co/datasets/RoboSignal/open-robotics-companies">Hugging Face</a>
+      <a href="https://www.kaggle.com/datasets/robosignalai/global-robotics-companies-dataset-20894-firms">Kaggle</a>
+      <a href="https://robosignal.ai/robotics-directories">Robotics Directories Guide</a>
+      <a href="https://robosignal.ai/privacy">Privacy</a>
+      <a href="https://robosignal.ai/terms">Terms</a>
+    </div>
+  </footer>
+</body>
+</html>
